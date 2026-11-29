@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأفق للاستثمار | مشاريع العقارات والآليات الثقيلة والشحن</title>
+    <meta name="description" content="منصة الأفق للاستثمار في مشاريع التطوير العقاري، تأجير الآليات الثقيلة، وخدمات النقل والشحن بعوائد مدروسة وإدارة موثوقة.">
+    <meta name="keywords" content="استثمار عقاري, استثمار آليات, شحن ونقل, الأفق للاستثمار, عوائد شهرية, مشاريع استثمارية">
+    <meta name="robots" content="index, follow">
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        :root { --bg: #0b1120; --card: #1e293b; --primary: #3b82f6; --accent: #10b981; --warning: #f59e0b; --text: #f8fafc; --muted: #94a3b8; }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 50px; line-height: 1.6; }
+        header { background: var(--card); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.3rem; font-weight: bold; color: var(--primary); }
+        .nav-links { display: flex; gap: 10px; }
+        .nav-btn { background: transparent; border: 1px solid #334155; color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; width: auto; margin: 0; }
+        .nav-btn.active { background: var(--primary); border-color: var(--primary); }
+        .container { max-width: 850px; margin: 20px auto; padding: 0 15px; }
+        .card { background: var(--card); padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #334155; }
+        h1, h2, h3, h4 { margin-top: 0; }
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 1rem; }
+        button { background: var(--primary); border: none; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { opacity: 0.9; }
+        button.success { background: var(--accent); }
+        button.danger { background: #ef4444; }
+        .hidden { display: none !important; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 15px; }
+        .stat-box { background: #0f172a; padding: 18px; border-radius: 10px; text-align: center; border: 1px solid #334155; }
+        .stat-val { font-size: 1.7rem; font-weight: bold; color: var(--accent); margin-top: 5px; }
+        .badge { padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; }
+        .pending { background: #f59e0b33; color: #fbbf24; }
+        .approved { background: #10b98133; color: #34d399; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+        th, td { padding: 10px; text-align: right; border-bottom: 1px solid #334155; }
+        .blog-post { border-bottom: 1px solid #334155; padding-bottom: 15px; margin-bottom: 15px; }
+        .blog-post:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .wallet-box { background: #0f172a; padding: 12px; border-radius: 8px; border: 1px dashed var(--accent); text-align: center; margin: 10px 0; word-break: break-all; font-family: monospace; color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">الأفق للاستثمار</div>
+    <div class="nav-links">
+        <button class="nav-btn active" onclick="showTab('mainTab', this)">الرئيسية</button>
+        <button class="nav-btn" onclick="showTab('blogTab', this)">المدونة</button>
+        <button id="logoutBtn" class="danger hidden" style="width: auto; padding: 6px 12px; margin: 0; font-size: 0.85rem;" onclick="logout()">خروج</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- التبويب الرئيسي (الحساب ولوحة التحكم) -->
+    <div id="mainTab">
+        <!-- قسم تسجيل الدخول وإنشاء الحساب -->
+        <div id="authSection" class="card">
+            <h2 id="authTitle">تسجيل الدخول إلى محفظتك الاستثمارية</h2>
+            <p style="color: var(--muted); font-size: 0.9rem;">استثمر في القطاعات الحقيقية: العقارات، الآليات الثقيلة، وسلاسل الشحن.</p>
+            <input type="text" id="fullName" class="hidden" placeholder="الاسم الكامل">
+            <input type="email" id="email" placeholder="البريد الإلكتروني">
+            <input type="password" id="password" placeholder="كلمة المرور">
+            <button onclick="handleAuth()" id="authSubmitBtn">دخول</button>
+            <p style="text-align: center; color: var(--primary); cursor: pointer; margin-bottom: 0;" onclick="toggleAuthMode()" id="toggleAuthText">ليس لديك حساب؟ أنشئ حساباً جديداً الآن</p>
+        </div>
+
+        <!-- لوحة تحكم المستثمر -->
+        <div id="dashboardSection" class="hidden">
+            <div class="card">
+                <h3>أهلاً بك، <span id="userNameDisplay" style="color: var(--primary);">مستثمر</span></h3>
+                <div class="grid">
+                    <div class="stat-box">
+                        <div style="color: var(--muted);">الرصيد الاستثماري النشط</div>
+                        <div class="stat-val" id="userBalance">$0.00</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="color: var(--muted);">إجمالي الأرباح المحققة</div>
+                        <div class="stat-val" id="userProfit">$0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القطاعات الاستثمارية -->
+            <div class="card">
+                <h3>القطاعات الاستثمارية المتاحة</h3>
+                <div class="grid">
+                    <div class="stat-box">
+                        <h4 style="color: var(--primary);">التطوير العقاري</h4>
+                        <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">تمويل الوحدات السكنية والتجارية بعوائد شهرية مستقرة (8% - 12%).</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 style="color: var(--primary);">الآليات والمعدات</h4>
+                        <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">تأجير الجرافات والرافعات للمشاريع الإنشائية بعوائد (10% - 15%).</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 style="color: var(--primary);">النقل والشحن</h4>
+                        <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">أساطيل النقل البري واللوجستي بعوائد تشغيلية (9% - 14%).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- طلب إيداع يدوي -->
+            <div class="card">
+                <h3>إيداع رصيد جديد (تحويل يدوي)</h3>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 5px;">1. قم بتحويل المبلغ المطلوب عبر شبكة <strong>USDT (TRC20)</strong> إلى العنوان التالي:</p>
+                <div class="wallet-box" id="adminWalletBox">TYourWalletAddressHere123456789</div>
+                <p style="font-size: 0.9rem; color: var(--muted); margin-top: 10px;">2. أدخل بيانات التحويل لتأكيد الإيداع في حسابك:</p>
+                <input type="number" id="depositAmount" placeholder="المبلغ المرسل بالدولار ($)">
+                <input type="text" id="depositTxid" placeholder="رقم العملية (TxID) أو اسم المرسل">
+                <button class="success" onclick="submitDeposit()">إرسال إشعار الإيداع للمراجعة</button>
+            </div>
+
+            <!-- طلب سحب يدوي -->
+            <div class="card">
+                <h3>طلب سحب الأرباح أو رأس المال</h3>
+                <input type="number" id="withdrawAmount" placeholder="المبلغ المطلوب سحبه ($)">
+                <input type="text" id="withdrawWallet" placeholder="عنوان محفظتك (USDT TRC20) أو وسيلة الاستلام">
+                <button onclick="submitWithdraw()">تقديم طلب السحب</button>
+            </div>
+
+            <!-- سجل عمليات المستخدم -->
+            <div class="card">
+                <h3>سجل طلبات الإيداع الخاصة بك</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead><tr><th>المبلغ</th><th>رقم العملية</th><th>الحالة</th></tr></thead>
+                        <tbody id="userDepositsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة تحكم الأدمن (تظهر لبريدك فقط) -->
+        <div id="adminSection" class="card hidden" style="border: 2px solid var(--primary);">
+            <h2 style="color: var(--primary);">لوحة تحكم الإدارة (Admin)</h2>
+            <p style="color: var(--muted); font-size: 0.9rem;">تظهر هذه اللوحة لك فقط لإدارة الإيداعات وطلبات السحب وتأكيدها يدوياً.</p>
+            
+            <h4>طلبات الإيداع الواردة:</h4>
+            <div style="overflow-x: auto; margin-bottom: 20px;">
+                <table>
+                    <thead><tr><th>المستخدم</th><th>المبلغ</th><th>المرجع</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                    <tbody id="adminDepositsTable"></tbody>
+                </table>
+            </div>
+
+            <h4>طلبات السحب الواردة:</h4>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead><tr><th>المستخدم</th><th>المبلغ</th><th>محفظة المستلم</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                    <tbody id="adminWithdrawsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- تبويب المدونة والمقالات (لجلب الزوار عبر محركات البحث SEO) -->
+    <div id="blogTab" class="hidden">
+        <div class="card">
+            <h2>مدونة الأفق للاستثمار والتحليل الاقتصادي</h2>
+            <p style="color: var(--muted);">مقالات متخصصة في الاستثمار الآمن في الأصول الحقيقية.</p>
+            
+            <article class="blog-post">
