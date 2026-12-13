@@ -13,7 +13,7 @@ header{background:var(--card);padding:15px;display:flex;justify-content:space-be
 .nav-btn.active{background:var(--primary);border-color:var(--primary)}
 .container{max-width:800px;margin:20px auto;padding:0 15px}
 .card{background:var(--card);padding:20px;border-radius:12px;margin-bottom:20px;border:1px solid #334155}
-input,button.btn{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1rem}
+input,select,button.btn{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1rem}
 button.btn{background:var(--primary);border:none;font-weight:bold;cursor:pointer}
 button.ok{background:var(--accent)}
 .hidden{display:none!important}
@@ -22,7 +22,7 @@ button.ok{background:var(--accent)}
 .val{font-size:1.5rem;font-weight:bold;color:var(--accent)}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.85rem}
 th,td{padding:8px;text-align:right;border-bottom:1px solid #334155}
-.wallet{background:#0f172a;padding:10px;border:1px dashed var(--accent);border-radius:8px;text-align:center;color:var(--accent);word-break:break-all;margin:8px 0}
+.wallet{background:#0f172a;padding:10px;border:1px dashed var(--accent);border-radius:8px;text-align:center;color:var(--accent);word-break:break-all;margin:8px 0;font-size:0.9rem}
 .act-btn{padding:4px 8px;border:none;border-radius:4px;color:#fff;cursor:pointer;margin-left:4px;font-size:0.8rem}
 </style>
 </head>
@@ -40,8 +40,27 @@ th,td{padding:8px;text-align:right;border-bottom:1px solid #334155}
 </div>
 <div id="dashBox" class="hidden">
 <div class="card"><h3>أهلاً، <span id="uName" style="color:var(--primary)">مستثمر</span></h3><div class="grid"><div class="box">الرصيد<div class="val" id="uBal">$0</div></div><div class="box">الأرباح<div class="val" id="uProf">$0</div></div></div></div>
-<div class="card"><h3>إيداع يدوي (USDT TRC20)</h3><div class="wallet">TYourWalletAddressHere123456789</div><input type="number" id="dAmt" placeholder="المبلغ ($)"><input type="text" id="dTx" placeholder="رقم العملية TxID"><button type="button" class="btn ok" id="dBtn">إرسال الإيداع</button></div>
-<div class="card"><h3>طلب سحب</h3><input type="number" id="wAmt" placeholder="المبلغ ($)"><input type="text" id="wWal" placeholder="عنوان محفظتك"><button type="button" class="btn" id="wBtn">طلب سحب</button></div>
+
+<div class="card">
+<h3>إيداع يدوي</h3>
+<p style="color:var(--muted);font-size:0.85rem;margin:0">عنوان USDT (TRC20):</p>
+<div class="wallet" onclick="navigator.clipboard.writeText(this.innerText);alert('تم نسخ عنوان USDT')">ضع_عنوان_USDT_هنا</div>
+<p style="color:var(--muted);font-size:0.85rem;margin:8px 0 0">حساب الشام كاش (Sham Cash):</p>
+<div class="wallet" style="border-color:var(--primary);color:var(--primary)" onclick="navigator.clipboard.writeText(this.innerText);alert('تم نسخ عنوان الشام كاش')">ضع_عنوان_الشام_كاش_هنا</div>
+<select id="dMeth"><option value="USDT">إيداع عبر USDT (TRC20)</option><option value="ShamCash">إيداع عبر الشام كاش</option></select>
+<input type="number" id="dAmt" placeholder="المبلغ ($)">
+<input type="text" id="dTx" placeholder="رقم العملية (TxID أو رقم إشعار الشام كاش)">
+<button type="button" class="btn ok" id="dBtn">إرسال الإيداع</button>
+</div>
+
+<div class="card">
+<h3>طلب سحب</h3>
+<select id="wMeth"><option value="USDT">سحب عبر USDT (TRC20)</option><option value="ShamCash">سحب عبر الشام كاش</option></select>
+<input type="number" id="wAmt" placeholder="المبلغ ($)">
+<input type="text" id="wWal" placeholder="عنوان محفظتك (USDT أو الشام كاش)">
+<button type="button" class="btn" id="wBtn">طلب سحب</button>
+</div>
+
 <div class="card"><h3>سجل الإيداعات</h3><table><thead><tr><th>المبلغ</th><th>المرجع</th><th>الحالة</th></tr></thead><tbody id="uDeps"></tbody></table></div>
 </div>
 <div id="admBox" class="card hidden" style="border:2px solid var(--primary)"><h2 style="color:var(--primary)">لوحة الإدارة</h2><h4>الإيداعات:</h4><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>المرجع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aDeps"></tbody></table><h4>السحوبات:</h4><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>المحفظة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aWiths"></tbody></table></div>
@@ -88,15 +107,15 @@ if(ses.user.email.toLowerCase()===ADM.toLowerCase()){$('admBox').classList.remov
 }
 
 $('dBtn').onclick=async()=>{
-const amount=parseFloat($('dAmt').value),txid=$('dTx').value.trim();
-if(!amount||!txid)return alert("أدخل البيانات");
+const amount=parseFloat($('dAmt').value),txid=$('dMeth').value+": "+$('dTx').value.trim();
+if(!amount||!$('dTx').value.trim())return alert("أدخل البيانات");
 const r=await fetch(`${U}/rest/v1/deposits`,{method:"POST",headers:H(ses.access_token),body:JSON.stringify({user_id:ses.user.id,amount,txid,status:"pending"})});
 if(r.ok){alert("تم الإرسال");$('dAmt').value="";$('dTx').value="";load();}
 };
 
 $('wBtn').onclick=async()=>{
-const amount=parseFloat($('wAmt').value),wallet_address=$('wWal').value.trim();
-if(!amount||!wallet_address)return alert("أدخل البيانات");
+const amount=parseFloat($('wAmt').value),wallet_address=$('wMeth').value+": "+$('wWal').value.trim();
+if(!amount||!$('wWal').value.trim())return alert("أدخل البيانات");
 const r=await fetch(`${U}/rest/v1/withdrawals`,{method:"POST",headers:H(ses.access_token),body:JSON.stringify({user_id:ses.user.id,amount,wallet_address,status:"pending"})});
 if(r.ok){alert("تم طلب السحب");$('wAmt').value="";$('wWal').value="";}
 };
@@ -106,15 +125,3 @@ const t=ses.access_token;
 const d=await(await fetch(`${U}/rest/v1/deposits?order=created_at.desc`,{headers:H(t)})).json();
 $('aDeps').innerHTML=(Array.isArray(d)?d:[]).map(x=>`<tr><td>${x.user_id.slice(0,5)}</td><td>$${x.amount}</td><td>${x.txid}</td><td>${x.status}</td><td><button class="act-btn" style="background:#10b981" onclick="upd('deposits','${x.id}','approved')">قبول</button><button class="act-btn" style="background:#ef4444" onclick="upd('deposits','${x.id}','rejected')">رفض</button></td></tr>`).join('');
 const w=await(await fetch(`${U}/rest/v1/withdrawals?order=created_at.desc`,{headers:H(t)})).json();
-$('aWiths').innerHTML=(Array.isArray(w)?w:[]).map(x=>`<tr><td>${x.user_id.slice(0,5)}</td><td>$${x.amount}</td><td>${x.wallet_address}</td><td>${x.status}</td><td><button class="act-btn" style="background:#10b981" onclick="upd('withdrawals','${x.id}','approved')">قبول</button><button class="act-btn" style="background:#ef4444" onclick="upd('withdrawals','${x.id}','rejected')">رفض</button></td></tr>`).join('');
-}
-
-window.upd=async(tbl,id,st)=>{
-await fetch(`${U}/rest/v1/${tbl}?id=eq.${id}`,{method:"PATCH",headers:H(ses.access_token),body:JSON.stringify({status:st})});
-loadAdm();
-};
-
-if(ses)load();
-</script>
-</body>
-</html>
