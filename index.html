@@ -40,19 +40,17 @@ th,td{padding:8px;text-align:right;border-bottom:1px solid #334155}
 </div>
 <div id="dashBox" class="hidden">
 <div class="card"><h3>أهلاً، <span id="uName" style="color:var(--primary)">مستثمر</span></h3><div class="grid"><div class="box">الرصيد<div class="val" id="uBal">$0</div></div><div class="box">الأرباح<div class="val" id="uProf">$0</div></div></div></div>
-
 <div class="card">
 <h3>إيداع يدوي</h3>
 <p style="color:var(--muted);font-size:0.85rem;margin:0">عنوان USDT (TRC20) - اضغط للنسخ:</p>
-<div class="wallet" onclick="navigator.clipboard.writeText(this.innerText);alert('تم نسخ عنوان USDT')">TJcRkUQ9Y6sLvjstTJWshw7MbwQdXArygo</div>
+<div class="wallet" id="wUsdt">TJcRkUQ9Y6sLvjstTJWshw7MbwQdXArygo</div>
 <p style="color:var(--muted);font-size:0.85rem;margin:8px 0 0">حساب الشام كاش (Sham Cash) - اضغط للنسخ:</p>
-<div class="wallet" style="border-color:var(--primary);color:var(--primary)" onclick="navigator.clipboard.writeText(this.innerText);alert('تم نسخ عنوان الشام كاش')">2834e49330d2b04088492c3dd71d2d28</div>
+<div class="wallet" id="wSham" style="border-color:var(--primary);color:var(--primary)">2834e49330d2b04088492c3dd71d2d28</div>
 <select id="dMeth"><option value="USDT">إيداع عبر USDT (TRC20)</option><option value="ShamCash">إيداع عبر الشام كاش</option></select>
 <input type="number" id="dAmt" placeholder="المبلغ ($)">
 <input type="text" id="dTx" placeholder="رقم العملية (TxID أو رقم إشعار الشام كاش)">
 <button type="button" class="btn ok" id="dBtn">إرسال الإيداع</button>
 </div>
-
 <div class="card">
 <h3>طلب سحب</h3>
 <select id="wMeth"><option value="USDT">سحب عبر USDT (TRC20)</option><option value="ShamCash">سحب عبر الشام كاش</option></select>
@@ -60,7 +58,6 @@ th,td{padding:8px;text-align:right;border-bottom:1px solid #334155}
 <input type="text" id="wWal" placeholder="عنوان محفظتك (USDT أو الشام كاش)">
 <button type="button" class="btn" id="wBtn">طلب سحب</button>
 </div>
-
 <div class="card"><h3>سجل الإيداعات</h3><table><thead><tr><th>المبلغ</th><th>المرجع</th><th>الحالة</th></tr></thead><tbody id="uDeps"></tbody></table></div>
 </div>
 <div id="admBox" class="card hidden" style="border:2px solid var(--primary)"><h2 style="color:var(--primary)">لوحة الإدارة</h2><h4>الإيداعات:</h4><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>المرجع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aDeps"></tbody></table><h4>السحوبات:</h4><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>المحفظة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aWiths"></tbody></table></div>
@@ -68,61 +65,69 @@ th,td{padding:8px;text-align:right;border-bottom:1px solid #334155}
 <div id="t2" class="hidden"><div class="card"><h2>مدونة الأفق</h2><h3 style="color:var(--primary)">العقارات والآليات والشحن</h3><p style="color:var(--muted)">استثمار آمن في الأصول الحقيقية بعوائد شهرية مستقرة.</p></div></div>
 </div>
 <script>
-const W="shy-pine-4a1e.haldprhos";
-const U="https://"+W+".workers.dev",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3Y3dsbnNiYXJtZXNxeGVqeHlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODgwMDMsImV4cCI6MjExMTQ2NDAwM30.GcNOnQQPPiiy1flbwotn9LAprDSiZmjyR_l4FruSIrA",ADM="haldprhos@gmail.com";
-let reg=false,ses=JSON.parse(localStorage.getItem('s')||'null');
-const H=t=>({"apikey":K,"Authorization":"Bearer "+(t||K),"Content-Type":"application/json","Prefer":"return=representation"});
-const $=id=>document.getElementById(id);
+const U = "https://" + "shy-pine-4a1e.haldprhos" + ".workers.dev";
+const K = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3Y3dsbnNiYXJtZXNxeGVqeHlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODgwMDMsImV4cCI6MjExMTQ2NDAwM30.GcNOnQQPPiiy1flbwotn9LAprDSiZmjyR_l4FruSIrA";
+const ADM = "haldprhos@gmail.com";
+let reg = false;
+let ses = JSON.parse(localStorage.getItem('s') || 'null');
+const H = t => ({ "apikey": K, "Authorization": "Bearer " + (t || K), "Content-Type": "application/json", "Prefer": "return=representation" });
+const $ = id => document.getElementById(id);
 
-$('b1').onclick=()=>{$('t1').classList.remove('hidden');$('t2').classList.add('hidden');$('b1').classList.add('active');$('b2').classList.remove('active')};
-$('b2').onclick=()=>{$('t2').classList.remove('hidden');$('t1').classList.add('hidden');$('b2').classList.add('active');$('b1').classList.remove('active')};
-$('swBtn').onclick=()=>{reg=!reg;$('aTitle').innerText=reg?"إنشاء حساب جديد":"تسجيل الدخول";$('subBtn').innerText=reg?"إنشاء الحساب":"دخول";$('swBtn').innerText=reg?"لديك حساب؟ سجل دخولك":"ليس لديك حساب؟ أنشئ حساباً جديداً";$('fname').classList.toggle('hidden',!reg)};
-$('outBtn').onclick=()=>{localStorage.removeItem('s');location.reload()};
+$('wUsdt').onclick = () => { navigator.clipboard.writeText($('wUsdt').innerText); alert('تم نسخ عنوان USDT'); };
+$('wSham').onclick = () => { navigator.clipboard.writeText($('wSham').innerText); alert('تم نسخ عنوان الشام كاش'); };
+$('b1').onclick = () => { $('t1').classList.remove('hidden'); $('t2').classList.add('hidden'); $('b1').classList.add('active'); $('b2').classList.remove('active'); };
+$('b2').onclick = () => { $('t2').classList.remove('hidden'); $('t1').classList.add('hidden'); $('b2').classList.add('active'); $('b1').classList.remove('active'); };
+$('swBtn').onclick = () => { reg = !reg; $('aTitle').innerText = reg ? "إنشاء حساب جديد" : "تسجيل الدخول"; $('subBtn').innerText = reg ? "إنشاء الحساب" : "دخول"; $('swBtn').innerText = reg ? "لديك حساب؟ سجل دخولك" : "ليس لديك حساب؟ أنشئ حساباً جديداً"; $('fname').classList.toggle('hidden', !reg); };
+$('outBtn').onclick = () => { localStorage.removeItem('s'); location.reload(); };
 
-$('subBtn').onclick=async()=>{
-const email=$('email').value.trim(),password=$('pass').value,name=$('fname').value.trim();
-if(!email||!password)return alert("أدخل البريد وكلمة المرور");
-$('subBtn').innerText="جاري...";
-try{
-const r=await fetch(U+(reg?"/auth/v1/signup":"/auth/v1/token?grant_type=password"),{method:"POST",headers:H(),body:JSON.stringify({email,password})});
-const d=await r.json();
-if(!r.ok)alert("خطأ: "+(d.error_description||d.msg||"تحقق من البيانات"));
-else if(reg){
-const uid=d.user?.id||d.id;
-if(uid)await fetch(U+"/rest/v1/profiles",{method:"POST",headers:H(d.access_token),body:JSON.stringify({id:uid,name:name||"مستثمر",email,balance:0,profit:0})});
-alert("تم إنشاء الحساب! سجل دخولك الآن");$('swBtn').click();
-}else{ses=d;localStorage.setItem('s',JSON.stringify(d));load()}
-}catch(e){alert("خطأ اتصال: "+e.message)}
-$('subBtn').innerText=reg?"إنشاء الحساب":"دخول";
+$('subBtn').onclick = async () => {
+  const email = $('email').value.trim(), password = $('pass').value, name = $('fname').value.trim();
+  if (!email || !password) return alert("أدخل البريد وكلمة المرور");
+  $('subBtn').innerText = "جاري...";
+  try {
+    const r = await fetch(U + (reg ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password"), { method: "POST", headers: H(), body: JSON.stringify({ email, password }) });
+    const d = await r.json();
+    if (!r.ok) alert("خطأ: " + (d.error_description || d.msg || "تحقق من البيانات"));
+    else if (reg) {
+      const uid = d.user ? d.user.id : d.id;
+      if (uid) await fetch(U + "/rest/v1/profiles", { method: "POST", headers: H(d.access_token), body: JSON.stringify({ id: uid, name: name || "مستثمر", email, balance: 0, profit: 0 }) });
+      alert("تم إنشاء الحساب! سجل دخولك الآن"); $('swBtn').click();
+    } else { ses = d; localStorage.setItem('s', JSON.stringify(d)); load(); }
+  } catch (e) { alert("خطأ اتصال: " + e.message); }
+  $('subBtn').innerText = reg ? "إنشاء الحساب" : "دخول";
 };
 
-async function load(){
-if(!ses?.user)return;
-$('authBox').classList.add('hidden');$('dashBox').classList.remove('hidden');$('outBtn').classList.remove('hidden');
-const uid=ses.user.id,t=ses.access_token;
-const p=await(await fetch(U+"/rest/v1/profiles?id=eq."+uid,{headers:H(t)})).json();
-if(p&&p[0]){$('uName').innerText=p[0].name||ses.user.email;$('uBal').innerText="$"+(p[0].balance||0);$('uProf').innerText="$"+(p[0].profit||0)}
-const d=await(await fetch(U+"/rest/v1/deposits?user_id=eq."+uid+"&order=created_at.desc",{headers:H(t)})).json();
-$('uDeps').innerHTML=(Array.isArray(d)?d:[]).map(x=>"<tr><td>$"+x.amount+"</td><td>"+x.txid+"</td><td>"+x.status+"</td></tr>").join('');
-if(ses.user.email.toLowerCase()===ADM.toLowerCase()){$('admBox').classList.remove('hidden');loadAdm()}
+function addRow(tb, cols, tbl, id) {
+  const tr = document.createElement('tr');
+  cols.forEach(c => { const td = document.createElement('td'); td.innerText = c; tr.appendChild(td); });
+  if (tbl) {
+    const td = document.createElement('td');
+    const b1 = document.createElement('button'); b1.className = 'act-btn'; b1.style.background = '#10b981'; b1.innerText = 'قبول'; b1.onclick = () => upd(tbl, id, 'approved');
+    const b2 = document.createElement('button'); b2.className = 'act-btn'; b2.style.background = '#ef4444'; b2.innerText = 'رفض'; b2.onclick = () => upd(tbl, id, 'rejected');
+    td.append(b1, b2); tr.appendChild(td);
+  }
+  tb.appendChild(tr);
 }
 
-$('dBtn').onclick=async()=>{
-const amount=parseFloat($('dAmt').value),txid=$('dMeth').value+": "+$('dTx').value.trim();
-if(!amount||!$('dTx').value.trim())return alert("أدخل البيانات");
-const r=await fetch(U+"/rest/v1/deposits",{method:"POST",headers:H(ses.access_token),body:JSON.stringify({user_id:ses.user.id,amount,txid,status:"pending"})});
-if(r.ok){alert("تم الإرسال");$('dAmt').value="";$('dTx').value="";load()}
+async function load() {
+  if (!ses || !ses.user) return;
+  $('authBox').classList.add('hidden'); $('dashBox').classList.remove('hidden'); $('outBtn').classList.remove('hidden');
+  const uid = ses.user.id, t = ses.access_token;
+  const p = await (await fetch(U + "/rest/v1/profiles?id=eq." + uid, { headers: H(t) })).json();
+  if (p && p[0]) { $('uName').innerText = p[0].name || ses.user.email; $('uBal').innerText = "$" + (p[0].balance || 0); $('uProf').innerText = "$" + (p[0].profit || 0); }
+  const d = await (await fetch(U + "/rest/v1/deposits?user_id=eq." + uid + "&order=created_at.desc", { headers: H(t) })).json();
+  $('uDeps').innerHTML = '';
+  if (Array.isArray(d)) d.forEach(x => addRow($('uDeps'), ["$" + x.amount, x.txid, x.status]));
+  if (ses.user.email.toLowerCase() === ADM.toLowerCase()) { $('admBox').classList.remove('hidden'); loadAdm(); }
+}
+
+$('dBtn').onclick = async () => {
+  const amount = parseFloat($('dAmt').value), txid = $('dMeth').value + ": " + $('dTx').value.trim();
+  if (!amount || !$('dTx').value.trim()) return alert("أدخل البيانات");
+  const r = await fetch(U + "/rest/v1/deposits", { method: "POST", headers: H(ses.access_token), body: JSON.stringify({ user_id: ses.user.id, amount, txid, status: "pending" }) });
+  if (r.ok) { alert("تم الإرسال"); $('dAmt').value = ""; $('dTx').value = ""; load(); }
 };
 
-$('wBtn').onclick=async()=>{
-const amount=parseFloat($('wAmt').value),wallet_address=$('wMeth').value+": "+$('wWal').value.trim();
-if(!amount||!$('wWal').value.trim())return alert("أدخل البيانات");
-const r=await fetch(U+"/rest/v1/withdrawals",{method:"POST",headers:H(ses.access_token),body:JSON.stringify({user_id:ses.user.id,amount,wallet_address,status:"pending"})});
-if(r.ok){alert("تم طلب السحب");$('wAmt').value="";$('wWal').value=""}
-};
-
-async function loadAdm(){
-const t=ses.access_token;
-const d=await(await fetch(U+"/rest/v1/deposits?order=created_at.desc",{headers:H(t)})).json();
-$('aDeps').innerHTML=(Array.isArray(d)?d:[]).map(x=>"<tr><td>"+x.user_id.slice(0,5)+"</td><td>$"+x.amount+"</td><td>"+x.txid+"</td><td>"+x.status+"</td><td><button class='act-btn' style='background:#10b981' onclick=\"upd('deposits','"+x.id+"','approved')\">قبول</button><button class='act-btn' style='background:#ef4444' onclick=\"upd('deposits','"+x.id+"','rejected')\">رفض</button></td></tr>").join('');
-const w=await(await fetch(U+"/rest/v1/withdrawals?order=created_at.desc",{headers:H(t)})).json();
+$('wBtn').onclick = async () => {
+  const amount = parseFloat($('wAmt').value), wallet_address = $('wMeth').value + ": " + $('wWal').value.trim();
+  if (!amount || !$('wWal').value.trim()) return alert("أدخل البيانات");
