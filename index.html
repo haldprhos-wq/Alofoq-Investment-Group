@@ -4,63 +4,86 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الأفق للاستثمار</title>
 <style>
-:root{--bg:#0b1120;--card:#1e293b;--primary:#3b82f6;--accent:#10b981;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:var(--bg);color:var(--text);padding-bottom:40px}
-header{background:var(--card);padding:15px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;color:var(--primary)}
+body{margin:0;background:#0b1120;color:#fff;font-family:system-ui;padding-bottom:40px}
+header{background:#1e293b;padding:15px;display:flex;justify-content:space-between}
+.logo{color:#3b82f6;font-weight:bold}
 .container{max-width:800px;margin:20px auto;padding:0 15px}
-.card{background:var(--card);padding:20px;border-radius:12px;margin-bottom:20px}
-input,button.btn{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}
-button.btn{background:var(--primary);border:none;font-weight:bold}
-button.ok{background:var(--accent)}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px}
+input,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}
+button{background:#3b82f6;border:none;font-weight:bold}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{background:#0f172a;padding:15px;border-radius:10px;text-align:center}
-.val{font-size:1.5rem;font-weight:bold;color:var(--accent)}
 </style>
 </head>
 <body>
-<header><div class="logo">الأفق للاستثمار</div><button id="outBtn" class="hidden" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:6px">خروج</button></header>
+<header><div class="logo">الأفق للاستثمار</div><button id="outBtn" class="hidden" style="width:auto;background:#ef4444">خروج</button></header>
 <div class="container">
 <div id="authBox" class="card">
 <h2 id="aTitle">تسجيل الدخول</h2>
 <input id="fname" class="hidden" placeholder="الاسم الكامل">
 <input id="email" placeholder="البريد الإلكتروني">
 <input id="pass" type="password" placeholder="كلمة المرور">
-<button class="btn" id="subBtn">دخول</button>
+<button id="subBtn">دخول</button>
 <p id="swBtn" style="text-align:center;color:#3b82f6;cursor:pointer">ليس لديك حساب؟ أنشئ حساباً جديداً</p>
 </div>
-<div id="dashBox" class="hidden">
-<div class="card"><h3>أهلاً، <span id="uName">مستثمر</span></h3><div class="grid"><div class="box">الرصيد<div class="val" id="uBal">$0</div></div><div class="box">الأرباح<div class="val" id="uProf">$0</div></div></div></div>
-<div class="card"><h3>إيداع يدوي (USDT)</h3><p style="color:#10b981">TYourWalletAddressHere123456789</p><input id="dAmt" type="number" placeholder="المبلغ ($)"><input id="dTx" placeholder="رقم العملية TxID"><button class="btn ok" id="dBtn">إرسال الإيداع</button></div>
+<div id="dashBox" class="card hidden">
+<h3>أهلاً، <span id="uName">مستثمر</span></h3>
+<p>الرصيد: <b id="uBal">$0</b></p>
+<p>الأرباح: <b id="uProf">$0</b></p>
+<input id="dAmt" type="number" placeholder="مبلغ الإيداع ($)">
+<input id="dTx" placeholder="رقم العملية TxID">
+<button id="dBtn">إرسال الإيداع</button>
+<p id="msg"></p>
 </div>
 </div>
 <script>
-const U="https://iwcwlnsbarnsxeqxyl.supabase.co";
-const K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3Y3dsbnNiYXJucXhlcXlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODgwMDMsImV4cCI6MjExMTQ2NDAwM30.GcNOnQQPPiiy1flbwotn9LAprDSiZmjyR_l4FruSIrA";
-let reg=false, ses=JSON.parse(localStorage.getItem('s')||'null');
-const H=t=>({"apikey":K,"Authorization":"Bearer "+(t||K),"Content-Type":"application/json"});
-const $=id=>document.getElementById(id);
-$('swBtn').onclick=()=>{reg=!reg;$('aTitle').innerText=reg?"إنشاء حساب جديد":"تسجيل الدخول";$('subBtn').innerText=reg?"إنشاء الحساب":"دخول";$('swBtn').innerText=reg?"لديك حساب؟ سجل دخولك":"ليس لديك حساب؟ أنشئ حساباً جديداً";$('fname').classList.toggle('hidden',!reg)};
-$('outBtn').onclick=()=>{localStorage.removeItem('s');location.reload()};
-$('subBtn').onclick=async()=>{
-  const email=$('email').value.trim(), password=$('pass').value, name=$('fname').value.trim();
-  if(!email||!password) return alert("عبي الايميل وكلمة السر");
-  if(password.length<6) return alert("كلمة السر لازم 6 أحرف على الأقل");
-  $('subBtn').innerText="عم سجل...";
-  try{
-    const r=await fetch(U+(reg?"/auth/v1/signup":"/auth/v1/token?grant_type=password"),{method:"POST",headers:H(),body:JSON.stringify({email,password})});
-    const d=await r.json();
-    if(!r.ok){ alert("خطأ: "+(d.error_description||"تأكد من البيانات")); }
-    else if(reg){ alert("تم إنشاء حسابك! هلق سجل دخول"); $('swBtn').click(); }
-    else { ses=d; localStorage.setItem('s',JSON.stringify(d)); showDash(); }
-  }catch(e){ alert("مشكلة بالنت، جرب مرة تانية"); }
-  $('subBtn').innerText=reg?"إنشاء الحساب":"دخول";
+let reg = false;
+let users = JSON.parse(localStorage.getItem('users') || '[]');
+let current = localStorage.getItem('current');
+const $ = id => document.getElementById(id);
+
+function showDash(){
+  let u = users.find(x => x.email === current);
+  if(!u) return;
+  $('authBox').classList.add('hidden');
+  $('dashBox').classList.remove('hidden');
+  $('outBtn').classList.remove('hidden');
+  $('uName').innerText = u.name;
+  $('uBal').innerText = "$" + (u.balance || 0);
+  $('uProf').innerText = "$" + (u.profit || 0);
+}
+
+$('swBtn').onclick = () => {
+  reg = !reg;
+  $('aTitle').innerText = reg ? "إنشاء حساب جديد" : "تسجيل الدخول";
+  $('subBtn').innerText = reg ? "إنشاء الحساب" : "دخول";
+  $('fname').classList.toggle('hidden', !reg);
 };
-function showDash(){ $('authBox').classList.add('hidden'); $('dashBox').classList.remove('hidden'); $('outBtn').classList.remove('hidden'); $('uName').innerText=ses.user.email; }
-$('dBtn').onclick=()=>{ alert("تم استلام طلب الإيداع، رح نراجعو"); };
-if(ses) showDash();
+
+$('subBtn').onclick = () => {
+  let email = $('email').value.trim();
+  let pass = $('pass').value;
+  let name = $('fname').value.trim();
+  if(!email || !pass) return alert("عبي الايميل وكلمة السر");
+  if(pass.length < 4) return alert("كلمة السر لازم 4 أحرف على الأقل");
+  if(reg){
+    if(users.find(x => x.email === email)) return alert("هاد الايميل مسجل من قبل، سجل دخول");
+    users.push({name: name || "مستثمر", email: email, pass: pass, balance: 0, profit: 0});
+    localStorage.setItem('users', JSON.stringify(users));
+    alert("تم إنشاء حسابك! هلق سجل دخول");
+    $('swBtn').click();
+  } else {
+    let u = users.find(x => x.email === email && x.pass === pass);
+    if(!u) return alert("الايميل أو كلمة السر غلط");
+    current = email;
+    localStorage.setItem('current', email);
+    showDash();
+  }
+};
+
+$('outBtn').onclick = () => { localStorage.removeItem('current'); location.reload(); };
+$('dBtn').onclick = () => { $('msg').innerText = "تم استلام طلب الإيداع، رح نراجعو"; };
+
+if(current) showDash();
 </script>
 </body>
 </html>
