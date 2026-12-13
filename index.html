@@ -23,6 +23,7 @@ button.ok{background:var(--accent)}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.85rem}
 th,td{padding:8px;text-align:right;border-bottom:1px solid #334155}
 .wallet{background:#0f172a;padding:10px;border:1px dashed var(--accent);border-radius:8px;text-align:center;color:var(--accent);word-break:break-all;margin:8px 0}
+.act-btn{padding:4px 8px;border:none;border-radius:4px;color:#fff;cursor:pointer;margin-left:4px;font-size:0.8rem}
 </style>
 </head>
 <body>
@@ -56,6 +57,7 @@ const $=id=>document.getElementById(id);
 $('b1').onclick=()=>{$('t1').classList.remove('hidden');$('t2').classList.add('hidden');$('b1').classList.add('active');$('b2').classList.remove('active')};
 $('b2').onclick=()=>{$('t2').classList.remove('hidden');$('t1').classList.add('hidden');$('b2').classList.add('active');$('b1').classList.remove('active')};
 $('swBtn').onclick=()=>{reg=!reg;$('aTitle').innerText=reg?"إنشاء حساب جديد":"تسجيل الدخول";$('subBtn').innerText=reg?"إنشاء الحساب":"دخول";$('swBtn').innerText=reg?"لديك حساب؟ سجل دخولك":"ليس لديك حساب؟ أنشئ حساباً جديداً";$('fname').classList.toggle('hidden',!reg)};
+$('outBtn').onclick=()=>{localStorage.removeItem('s');location.reload();};
 
 $('subBtn').onclick=async()=>{
 const email=$('email').value.trim(),password=$('pass').value,name=$('fname').value.trim();
@@ -79,7 +81,7 @@ if(!ses?.user)return;
 $('authBox').classList.add('hidden');$('dashBox').classList.remove('hidden');$('outBtn').classList.remove('hidden');
 const uid=ses.user.id,t=ses.access_token;
 const p=await(await fetch(`${U}/rest/v1/profiles?id=eq.${uid}`,{headers:H(t)})).json();
-if(p){$('uName').innerText=p.name||ses.user.email;$('uBal').innerText="$"+(p.balance||0);$('uProf').innerText="$"+(p.profit||0);}
+if(p&&p[0]){$('uName').innerText=p[0].name||ses.user.email;$('uBal').innerText="$"+(p[0].balance||0);$('uProf').innerText="$"+(p[0].profit||0);}
 const d=await(await fetch(`${U}/rest/v1/deposits?user_id=eq.${uid}&order=created_at.desc`,{headers:H(t)})).json();
 $('uDeps').innerHTML=(Array.isArray(d)?d:[]).map(x=>`<tr><td>$${x.amount}</td><td>${x.txid}</td><td>${x.status}</td></tr>`).join('');
 if(ses.user.email.toLowerCase()===ADM.toLowerCase()){$('admBox').classList.remove('hidden');loadAdm();}
@@ -102,20 +104,16 @@ if(r.ok){alert("تم طلب السحب");$('wAmt').value="";$('wWal').value="";}
 async function loadAdm(){
 const t=ses.access_token;
 const d=await(await fetch(`${U}/rest/v1/deposits?order=created_at.desc`,{headers:H(t)})).json();
-$('aDeps').innerHTML=(Array.isArray(d)?d:[]).map(x=>`<tr><td>${x.user_id.slice(0,5)}</td><td>$${x.amount}</td><td>${x.txid}</td><td>${x.status}</td><td>${x.status==='pending'?`<button onclick="okD('${x.id}','${x.user_id}',${x.amount})">تأكيد</button>`:'تم'}</td></tr>`).join('');
+$('aDeps').innerHTML=(Array.isArray(d)?d:[]).map(x=>`<tr><td>${x.user_id.slice(0,5)}</td><td>$${x.amount}</td><td>${x.txid}</td><td>${x.status}</td><td><button class="act-btn" style="background:#10b981" onclick="upd('deposits','${x.id}','approved')">قبول</button><button class="act-btn" style="background:#ef4444" onclick="upd('deposits','${x.id}','rejected')">رفض</button></td></tr>`).join('');
 const w=await(await fetch(`${U}/rest/v1/withdrawals?order=created_at.desc`,{headers:H(t)})).json();
-$('aWiths').innerHTML=(Array.isArray(w)?w:[]).map(x=>`<tr><td>${x.user_id.slice(0,5)}</td><td>$${x.amount}</td><td>${x.wallet_address}</td><td>${x.status}</td><td>${x.status==='pending'?`<button onclick="okW('${x.id}')">دفع</button>`:'تم'}</td></tr>`).join('');
+$('aWiths').innerHTML=(Array.isArray(w)?w:[]).map(x=>`<tr><td>${x.user_id.slice(0,5)}</td><td>$${x.amount}</td><td>${x.wallet_address}</td><td>${x.status}</td><td><button class="act-btn" style="background:#10b981" onclick="upd('withdrawals','${x.id}','approved')">قبول</button><button class="act-btn" style="background:#ef4444" onclick="upd('withdrawals','${x.id}','rejected')">رفض</button></td></tr>`).join('');
 }
 
-window.okD=async(id,uid,amt)=>{
-const t=ses.access_token;
-await fetch(`${U}/rest/v1/deposits?id=eq.${id}`,{method:"PATCH",headers:H(t),body:JSON.stringify({status:"approved"})});
-const p=await(await fetch(`${U}/rest/v1/profiles?id=eq.${uid}`,{headers:H(t)})).json();
-await fetch(`${U}/rest/v1/profiles?id=eq.${uid}`,{method:"PATCH",headers:H(t),body:JSON.stringify({balance:(parseFloat(p?.balance)||0)+parseFloat(amt)})});
-alert("تم التأكيد");loadAdm();
+window.upd=async(tbl,id,st)=>{
+await fetch(`${U}/rest/v1/${tbl}?id=eq.${id}`,{method:"PATCH",headers:H(ses.access_token),body:JSON.stringify({status:st})});
+loadAdm();
 };
-window.okW=async(id)=>{await fetch(`${U}/rest/v1/withdrawals?id=eq.${id}`,{method:"PATCH",headers:H(ses.access_token),body:JSON.stringify({status:"approved"})});alert("تم");loadAdm();};
-$('outBtn').onclick=()=>{localStorage.removeItem('s');location.reload();};
+
 if(ses)load();
 </script>
 </body>
