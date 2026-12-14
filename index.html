@@ -1,133 +1,62 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الأفق للاستثمار</title>
 <style>
-:root{--bg:#0b1120;--card:#1e293b;--primary:#3b82f6;--accent:#10b981;--text:#f8fafc;--muted:#94a3b8}
+:root{--bg:#0b1120;--c:#1e293b;--p:#3b82f6;--a:#10b981;--t:#f8fafc;--m:#94a3b8}
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:var(--bg);color:var(--text);padding-bottom:40px}
-header{background:var(--card);padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155}
-.logo{font-size:1.2rem;font-weight:bold;color:var(--primary)}
-.nav-btn{background:transparent;border:1px solid #334155;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
-.nav-btn.active{background:var(--primary);border-color:var(--primary)}
-.container{max-width:800px;margin:20px auto;padding:0 15px}
-.card{background:var(--card);padding:20px;border-radius:12px;margin-bottom:20px;border:1px solid #334155}
-input,select,button.btn{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1rem}
-button.btn{background:var(--primary);border:none;font-weight:bold;cursor:pointer}
-button.ok{background:var(--accent)}
-.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.box{background:#0f172a;padding:15px;border-radius:10px;text-align:center;border:1px solid #334155}
-.val{font-size:1.5rem;font-weight:bold;color:var(--accent)}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.85rem}
+body{margin:0;background:var(--bg);color:var(--t);padding-bottom:30px}
+header{background:var(--c);padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155}
+.nb{background:0 0;border:1px solid #334155;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer}
+.nb.on{background:var(--p);border-color:var(--p)}
+.box{max-width:800px;margin:20px auto;padding:0 15px}
+.card{background:var(--c);padding:18px;border-radius:12px;margin-bottom:16px;border:1px solid #334155}
+input,select,button.bt{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1rem}
+button.bt{background:var(--p);border:0;font-weight:700;cursor:pointer}
+button.ok{background:var(--a)}
+.hide{display:none!important}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{background:#0f172a;padding:12px;border-radius:8px;text-align:center;border:1px solid #334155}
+.v{font-size:1.4rem;font-weight:700;color:var(--a)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.85rem}
 th,td{padding:8px;text-align:right;border-bottom:1px solid #334155}
-.wallet{background:#0f172a;padding:10px;border:1px dashed var(--accent);border-radius:8px;text-align:center;color:var(--accent);word-break:break-all;margin:8px 0;font-size:0.9rem;cursor:pointer}
-.act-btn{padding:4px 8px;border:none;border-radius:4px;color:#fff;cursor:pointer;margin-left:4px;font-size:0.8rem}
+.w{background:#0f172a;padding:10px;border:1px dashed var(--a);border-radius:8px;text-align:center;color:var(--a);word-break:break-all;margin:6px 0;font-size:.85rem;cursor:pointer}
+.ab{padding:4px 8px;border:0;border-radius:4px;color:#fff;cursor:pointer;margin-left:4px}
 </style>
 </head>
 <body>
-<header><div class="logo">الأفق للاستثمار</div><div><button type="button" class="nav-btn active" id="b1">الرئيسية</button> <button type="button" class="nav-btn" id="b2">المدونة</button> <button type="button" class="nav-btn hidden" id="outBtn" style="background:#ef4444;border:none">خروج</button></div></header>
-<div class="container">
+<header><b style="color:var(--p);font-size:1.2rem">الأفق للاستثمار</b><div><button type="button" class="nb on" id="b1">الرئيسية</button> <button type="button" class="nb" id="b2">المدونة</button> <button type="button" class="nb hide" id="out" style="background:#ef4444;border:0">خروج</button></div></header>
+<div class="box">
 <div id="t1">
-<div id="authBox" class="card">
-<h2 id="aTitle">تسجيل الدخول</h2>
-<input type="text" id="fname" class="hidden" placeholder="الاسم الكامل">
-<input type="email" id="email" placeholder="البريد الإلكتروني">
-<input type="password" id="pass" placeholder="كلمة المرور">
-<button type="button" class="btn" id="subBtn">دخول</button>
-<p id="swBtn" style="text-align:center;color:var(--primary);cursor:pointer;padding:10px;margin:0">ليس لديك حساب؟ أنشئ حساباً جديداً</p>
+<div id="au" class="card"><h2 id="at">تسجيل الدخول</h2><input id="fn" class="hide" placeholder="الاسم الكامل"><input id="em" type="email" placeholder="البريد الإلكتروني"><input id="pw" type="password" placeholder="كلمة المرور"><button type="button" class="bt" id="sb">دخول</button><p id="sw" style="text-align:center;color:var(--p);cursor:pointer;margin:8px 0 0">ليس لديك حساب؟ أنشئ حساباً جديداً</p></div>
+<div id="ds" class="hide">
+<div class="card"><h3>أهلاً، <span id="un" style="color:var(--p)">مستثمر</span></h3><div class="g"><div class="b">الرصيد<div class="v" id="ub">$0</div></div><div class="b">الأرباح<div class="v" id="up">$0</div></div></div></div>
+<div class="card"><h3>إيداع يدوي</h3><small style="color:var(--m)">USDT (TRC20) - اضغط للنسخ:</small><div class="w" id="wu">TJcRkUQ9Y6sLvjstTJWshw7MbwQdXArygo</div><small style="color:var(--m)">الشام كاش - اضغط للنسخ:</small><div class="w" id="ws" style="border-color:var(--p);color:var(--p)">2834e49330d2b04088492c3dd71d2d28</div><select id="dm"><option value="USDT">USDT (TRC20)</option><option value="ShamCash">الشام كاش</option></select><input id="da" type="number" placeholder="المبلغ ($)"><input id="dt" placeholder="رقم العملية / الإشعار"><button type="button" class="bt ok" id="db">إرسال الإيداع</button></div>
+<div class="card"><h3>طلب سحب</h3><select id="wm"><option value="USDT">USDT (TRC20)</option><option value="ShamCash">الشام كاش</option></select><input id="wa" type="number" placeholder="المبلغ ($)"><input id="ww" placeholder="عنوان محفظتك"><button type="button" class="bt" id="wb">طلب سحب</button></div>
+<div class="card"><h3>سجل الإيداعات</h3><table><thead><tr><th>المبلغ</th><th>المرجع</th><th>الحالة</th></tr></thead><tbody id="ud"></tbody></table></div>
 </div>
-<div id="dashBox" class="hidden">
-<div class="card"><h3>أهلاً، <span id="uName" style="color:var(--primary)">مستثمر</span></h3><div class="grid"><div class="box">الرصيد<div class="val" id="uBal">$0</div></div><div class="box">الأرباح<div class="val" id="uProf">$0</div></div></div></div>
-<div class="card">
-<h3>إيداع يدوي</h3>
-<p style="color:var(--muted);font-size:0.85rem;margin:0">عنوان USDT (TRC20) - اضغط للنسخ:</p>
-<div class="wallet" id="wUsdt">TJcRkUQ9Y6sLvjstTJWshw7MbwQdXArygo</div>
-<p style="color:var(--muted);font-size:0.85rem;margin:8px 0 0">حساب الشام كاش (Sham Cash) - اضغط للنسخ:</p>
-<div class="wallet" id="wSham" style="border-color:var(--primary);color:var(--primary)">2834e49330d2b04088492c3dd71d2d28</div>
-<select id="dMeth"><option value="USDT">إيداع عبر USDT (TRC20)</option><option value="ShamCash">إيداع عبر الشام كاش</option></select>
-<input type="number" id="dAmt" placeholder="المبلغ ($)">
-<input type="text" id="dTx" placeholder="رقم العملية (TxID أو رقم إشعار الشام كاش)">
-<button type="button" class="btn ok" id="dBtn">إرسال الإيداع</button>
+<div id="ad" class="card hide" style="border:2px solid var(--p)"><h3 style="color:var(--p)">لوحة الإدارة</h3><b>الإيداعات:</b><table><thead><tr><th>مستخدم</th><th>مبلغ</th><th>مرجع</th><th>حالة</th><th>إجراء</th></tr></thead><tbody id="adp"></tbody></table><br><b>السحوبات:</b><table><thead><tr><th>مستخدم</th><th>مبلغ</th><th>محفظة</th><th>حالة</th><th>إجراء</th></tr></thead><tbody id="awd"></tbody></table></div>
 </div>
-<div class="card">
-<h3>طلب سحب</h3>
-<select id="wMeth"><option value="USDT">سحب عبر USDT (TRC20)</option><option value="ShamCash">سحب عبر الشام كاش</option></select>
-<input type="number" id="wAmt" placeholder="المبلغ ($)">
-<input type="text" id="wWal" placeholder="عنوان محفظتك (USDT أو الشام كاش)">
-<button type="button" class="btn" id="wBtn">طلب سحب</button>
-</div>
-<div class="card"><h3>سجل الإيداعات</h3><table><thead><tr><th>المبلغ</th><th>المرجع</th><th>الحالة</th></tr></thead><tbody id="uDeps"></tbody></table></div>
-</div>
-<div id="admBox" class="card hidden" style="border:2px solid var(--primary)"><h2 style="color:var(--primary)">لوحة الإدارة</h2><h4>الإيداعات:</h4><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>المرجع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aDeps"></tbody></table><h4>السحوبات:</h4><table><thead><tr><th>المستخدم</th><th>المبلغ</th><th>المحفظة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="aWiths"></tbody></table></div>
-</div>
-<div id="t2" class="hidden"><div class="card"><h2>مدونة الأفق</h2><h3 style="color:var(--primary)">العقارات والآليات والشحن</h3><p style="color:var(--muted)">استثمار آمن في الأصول الحقيقية بعوائد شهرية مستقرة.</p></div></div>
+<div id="t2" class="hide"><div class="card"><h2>مدونة الأفق</h2><h3 style="color:var(--p)">العقارات والآليات والشحن</h3><p style="color:var(--m)">استثمار آمن في الأصول الحقيقية بعوائد شهرية مستقرة.</p></div></div>
 </div>
 <script>
-const U = "https://" + "shy-pine-4a1e.haldprhos" + ".workers.dev";
-const K = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3Y3dsbnNiYXJtZXNxeGVqeHlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODgwMDMsImV4cCI6MjExMTQ2NDAwM30.GcNOnQQPPiiy1flbwotn9LAprDSiZmjyR_l4FruSIrA";
-const ADM = "haldprhos@gmail.com";
-let reg = false;
-let ses = JSON.parse(localStorage.getItem('s') || 'null');
-const H = t => ({ "apikey": K, "Authorization": "Bearer " + (t || K), "Content-Type": "application/json", "Prefer": "return=representation" });
-const $ = id => document.getElementById(id);
-
-$('wUsdt').onclick = () => { navigator.clipboard.writeText($('wUsdt').innerText); alert('تم نسخ عنوان USDT'); };
-$('wSham').onclick = () => { navigator.clipboard.writeText($('wSham').innerText); alert('تم نسخ عنوان الشام كاش'); };
-$('b1').onclick = () => { $('t1').classList.remove('hidden'); $('t2').classList.add('hidden'); $('b1').classList.add('active'); $('b2').classList.remove('active'); };
-$('b2').onclick = () => { $('t2').classList.remove('hidden'); $('t1').classList.add('hidden'); $('b2').classList.add('active'); $('b1').classList.remove('active'); };
-$('swBtn').onclick = () => { reg = !reg; $('aTitle').innerText = reg ? "إنشاء حساب جديد" : "تسجيل الدخول"; $('subBtn').innerText = reg ? "إنشاء الحساب" : "دخول"; $('swBtn').innerText = reg ? "لديك حساب؟ سجل دخولك" : "ليس لديك حساب؟ أنشئ حساباً جديداً"; $('fname').classList.toggle('hidden', !reg); };
-$('outBtn').onclick = () => { localStorage.removeItem('s'); location.reload(); };
-
-$('subBtn').onclick = async () => {
-  const email = $('email').value.trim(), password = $('pass').value, name = $('fname').value.trim();
-  if (!email || !password) return alert("أدخل البريد وكلمة المرور");
-  $('subBtn').innerText = "جاري...";
-  try {
-    const r = await fetch(U + (reg ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password"), { method: "POST", headers: H(), body: JSON.stringify({ email, password }) });
-    const d = await r.json();
-    if (!r.ok) alert("خطأ: " + (d.error_description || d.msg || "تحقق من البيانات"));
-    else if (reg) {
-      const uid = d.user ? d.user.id : d.id;
-      if (uid) await fetch(U + "/rest/v1/profiles", { method: "POST", headers: H(d.access_token), body: JSON.stringify({ id: uid, name: name || "مستثمر", email, balance: 0, profit: 0 }) });
-      alert("تم إنشاء الحساب! سجل دخولك الآن"); $('swBtn').click();
-    } else { ses = d; localStorage.setItem('s', JSON.stringify(d)); load(); }
-  } catch (e) { alert("خطأ اتصال: " + e.message); }
-  $('subBtn').innerText = reg ? "إنشاء الحساب" : "دخول";
-};
-
-function addRow(tb, cols, tbl, id) {
-  const tr = document.createElement('tr');
-  cols.forEach(c => { const td = document.createElement('td'); td.innerText = c; tr.appendChild(td); });
-  if (tbl) {
-    const td = document.createElement('td');
-    const b1 = document.createElement('button'); b1.className = 'act-btn'; b1.style.background = '#10b981'; b1.innerText = 'قبول'; b1.onclick = () => upd(tbl, id, 'approved');
-    const b2 = document.createElement('button'); b2.className = 'act-btn'; b2.style.background = '#ef4444'; b2.innerText = 'رفض'; b2.onclick = () => upd(tbl, id, 'rejected');
-    td.append(b1, b2); tr.appendChild(td);
-  }
-  tb.appendChild(tr);
-}
-
-async function load() {
-  if (!ses || !ses.user) return;
-  $('authBox').classList.add('hidden'); $('dashBox').classList.remove('hidden'); $('outBtn').classList.remove('hidden');
-  const uid = ses.user.id, t = ses.access_token;
-  const p = await (await fetch(U + "/rest/v1/profiles?id=eq." + uid, { headers: H(t) })).json();
-  if (p && p[0]) { $('uName').innerText = p[0].name || ses.user.email; $('uBal').innerText = "$" + (p[0].balance || 0); $('uProf').innerText = "$" + (p[0].profit || 0); }
-  const d = await (await fetch(U + "/rest/v1/deposits?user_id=eq." + uid + "&order=created_at.desc", { headers: H(t) })).json();
-  $('uDeps').innerHTML = '';
-  if (Array.isArray(d)) d.forEach(x => addRow($('uDeps'), ["$" + x.amount, x.txid, x.status]));
-  if (ses.user.email.toLowerCase() === ADM.toLowerCase()) { $('admBox').classList.remove('hidden'); loadAdm(); }
-}
-
-$('dBtn').onclick = async () => {
-  const amount = parseFloat($('dAmt').value), txid = $('dMeth').value + ": " + $('dTx').value.trim();
-  if (!amount || !$('dTx').value.trim()) return alert("أدخل البيانات");
-  const r = await fetch(U + "/rest/v1/deposits", { method: "POST", headers: H(ses.access_token), body: JSON.stringify({ user_id: ses.user.id, amount, txid, status: "pending" }) });
-  if (r.ok) { alert("تم الإرسال"); $('dAmt').value = ""; $('dTx').value = ""; load(); }
-};
-
-$('wBtn').onclick = async () => {
-  const amount = parseFloat($('wAmt').value), wallet_address = $('wMeth').value + ": " + $('wWal').value.trim();
-  if (!amount || !$('wWal').value.trim()) return alert("أدخل البيانات");
+const U="https://workers.dev",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3Y3dsbnNiYXJtZXNxeGVqeHlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODgwMDMsImV4cCI6MjExMTQ2NDAwM30.GcNOnQQPPiiy1flbwotn9LAprDSiZmjyR_l4FruSIrA",ADM="haldprhos@gmail.com",$=i=>document.getElementById(i),H=t=>({apikey:K,Authorization:"Bearer "+(t||K),"Content-Type":"application/json",Prefer:"return=representation"});
+let reg=0,ses=JSON.parse(localStorage.getItem('s')||'null');
+$('wu').onclick=()=>{navigator.clipboard.writeText($('wu').innerText);alert('تم نسخ USDT')};
+$('ws').onclick=()=>{navigator.clipboard.writeText($('ws').innerText);alert('تم نسخ الشام كاش')};
+$('b1').onclick=()=>{$('t1').classList.remove('hide');$('t2').classList.add('hide');$('b1').classList.add('on');$('b2').classList.remove('on')};
+$('b2').onclick=()=>{$('t2').classList.remove('hide');$('t1').classList.add('hide');$('b2').classList.add('on');$('b1').classList.remove('on')};
+$('sw').onclick=()=>{reg=!reg;$('at').innerText=reg?"إنشاء حساب جديد":"تسجيل الدخول";$('sb').innerText=reg?"إنشاء الحساب":"دخول";$('sw').innerText=reg?"لديك حساب؟ سجل دخولك":"ليس لديك حساب؟ أنشئ حساباً جديداً";$('fn').classList.toggle('hide',!reg)};
+$('out').onclick=()=>{localStorage.removeItem('s');location.reload()};
+$('sb').onclick=async()=>{const email=$('em').value.trim(),password=$('pw').value,name=$('fn').value.trim();if(!email||!password)return alert("أدخل البيانات");$('sb').innerText="جاري...";try{const r=await fetch(U+(reg?"/auth/v1/signup":"/auth/v1/token?grant_type=password"),{method:"POST",headers:H(),body:JSON.stringify({email,password})}),d=await r.json();if(!r.ok)alert("خطأ: "+(d.error_description||d.msg||"تحقق من البيانات"));else if(reg){const id=d.user?.id||d.id;if(id)await fetch(U+"/rest/v1/profiles",{method:"POST",headers:H(d.access_token),body:JSON.stringify({id,name:name||"مستثمر",email,balance:0,profit:0})});alert("تم إنشاء الحساب! سجل دخولك");$('sw').click()}else{ses=d;localStorage.setItem('s',JSON.stringify(d));ld()}}catch(e){alert("خطأ اتصال: "+e.message)}$('sb').innerText=reg?"إنشاء الحساب":"دخول"};
+function row(tb,c,tbl,id){const tr=document.createElement('tr');c.forEach(x=>{const td=document.createElement('td');td.innerText=x;tr.appendChild(td)});if(tbl){const td=document.createElement('td'),b1=document.createElement('button'),b2=document.createElement('button');b1.className=b2.className='ab';b1.style.background='#10b981';b2.style.background='#ef4444';b1.innerText='قبول';b2.innerText='رفض';b1.onclick=()=>up(tbl,id,'approved');b2.onclick=()=>up(tbl,id,'rejected');td.append(b1,b2);tr.appendChild(td)}tb.appendChild(tr)}
+async function ld(){if(!ses?.user)return;$('au').classList.add('hide');$('ds').classList.remove('hide');$('out').classList.remove('hide');const id=ses.user.id,t=ses.access_token,p=await(await fetch(U+"/rest/v1/profiles?id=eq."+id,{headers:H(t)})).json();if(p&&p[0]){$('un').innerText=p[0].name||ses.user.email;$('ub').innerText="$"+(p[0].balance||0);$('up').innerText="$"+(p[0].profit||0)}const d=await(await fetch(U+"/rest/v1/deposits?user_id=eq."+id+"&order=created_at.desc",{headers:H(t)})).json();$('ud').innerHTML='';if(Array.isArray(d))d.forEach(x=>row($('ud'),["$"+x.amount,x.txid,x.status]));if(ses.user.email.toLowerCase()===ADM.toLowerCase()){$('ad').classList.remove('hide');lda()}}
+$('db').onclick=async()=>{const amount=parseFloat($('da').value),txid=$('dm').value+": "+$('dt').value.trim();if(!amount||!$('dt').value.trim())return alert("أدخل البيانات");const r=await fetch(U+"/rest/v1/deposits",{method:"POST",headers:H(ses.access_token),body:JSON.stringify({user_id:ses.user.id,amount,txid,status:"pending"})});if(r.ok){alert("تم الإرسال");$('da').value=$('dt').value="";ld()}};
+$('wb').onclick=async()=>{const amount=parseFloat($('wa').value),wallet_address=$('wm').value+": "+$('ww').value.trim();if(!amount||!$('ww').value.trim())return alert("أدخل البيانات");const r=await fetch(U+"/rest/v1/withdrawals",{method:"POST",headers:H(ses.access_token),body:JSON.stringify({user_id:ses.user.id,amount,wallet_address,status:"pending"})});if(r.ok){alert("تم طلب السحب");$('wa').value=$('ww').value=""}};
+async function lda(){const t=ses.access_token,d=await(await fetch(U+"/rest/v1/deposits?order=created_at.desc",{headers:H(t)})).json();$('adp').innerHTML='';if(Array.isArray(d))d.forEach(x=>row($('adp'),[x.user_id.slice(0,5),"$"+x.amount,x.txid,x.status],'deposits',x.id));const w=await(await fetch(U+"/rest/v1/withdrawals?order=created_at.desc",{headers:H(t)})).json();$('awd').innerHTML='';if(Array.isArray(w))w.forEach(x=>row($('awd'),[x.user_id.slice(0,5),"$"+x.amount,x.wallet_address,x.status],'withdrawals',x.id))}
+async function up(tbl,id,st){await fetch(U+"/rest/v1/"+tbl+"?id=eq."+id,{method:"PATCH",headers:H(ses.access_token),body:JSON.stringify({status:st})});lda()}
+if(ses)ld();
+</script>
+</body>
+</html>
